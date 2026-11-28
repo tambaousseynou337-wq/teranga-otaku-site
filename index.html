@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- ===== Page principale du site TERANGA OTAKU ===== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>TERANGA OTAKU – T-shirts & pulls personnalisés manga</title>
+<meta name="description" content="T-shirts et pulls personnalisés inspirés des mangas. Boutique sénégalaise TERANGA OTAKU.">
+
+<!-- Polices Google -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Feuille de style du site -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- ===== En-tête : logo, navigation et panier ===== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">TERANGA <b>OTAKU</b></a>
+    <nav>
+      <a href="#collection">Collection</a>
+      <a href="#commander">Commander</a>
+      <a href="#contact">Contact</a>
+      <button class="cart-button" id="openCart" aria-label="Ouvrir le panier">Panier <span id="count">0</span></button>
+    </nav>
+  </div>
+  <div class="flag"></div>
+</header>
+
+<main id="top">
+  <!-- ===== Accueil ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <small>Manga · Streetwear · Sénégal</small>
+      <h1>Le manga porté<br>avec la <em>teranga</em></h1>
+      <p>Des T-shirts et pulls personnalisés inspirés de tes mangas préférés, pensés pour la rue et les fans de culture japonaise.</p>
+      <a class="btn red" href="#collection">Voir la collection</a>
+    </div>
+  </section>
+
+  <!-- ===== Collection : les cartes sont générées par script.js ===== -->
+  <section class="section" id="collection">
+    <div class="wrap">
+      <h2>La collection</h2>
+      <p class="lead">Choisis ton anime ou ton pull, ajoute tes modèles préférés au panier, puis commande sur WhatsApp.</p>
+
+      <!-- Filtres par anime / type -->
+      <div class="filters" id="filters"></div>
+
+      <!-- Grille des articles -->
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== Comment commander ===== -->
+  <section class="section" id="commander">
+    <div class="wrap">
+      <h2>Comment commander</h2>
+      <p class="lead">Une commande simple, directement avec la boutique.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Choisissez</h3>
+          <p>Parcourez la collection et ajoutez vos articles préférés au panier.</p>
+        </div>
+        <div class="step">
+          <h3>Envoyez</h3>
+          <p>Remplissez votre nom, votre téléphone et votre ville, puis ouvrez WhatsApp.</p>
+        </div>
+        <div class="step">
+          <h3>Convenez</h3>
+          <p>La livraison ou le retrait au Sénégal se fixe directement avec la boutique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Une question, une idée de personnalisation ?</h2>
+        <p>Écris-nous directement sur WhatsApp pour une demande spéciale.</p>
+        <a class="btn wa" href="https://wa.me/221780114427" target="_blank" rel="noopener">Discuter sur WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Pied de page ===== -->
+<footer>
+  <div class="wrap">
+    © TERANGA OTAKU · Boutique sénégalaise · <a href="https://mailto:terangaotaku@gmail.com">terangaotaku@gmail.com</a>
+  </div>
+</footer>
+
+<!-- ===== Fiche produit ===== -->
+<div class="modal-veil" id="modalVeil">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="closeModal" aria-label="Fermer">✕</button>
+    <div class="modal-img">
+      <img id="modalImg" alt="">
+    </div>
+    <div class="modal-content">
+      <span class="anime" id="modalAnime"></span>
+      <h3 id="modalTitle"></h3>
+      <p class="price" id="modalPrice"></p>
+      <p id="modalDesc"></p>
+      <button class="btn red" id="modalAdd">Ajouter au panier</button>
+      <p class="note">Livraison ou retrait à convenir au Sénégal.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Panier ===== -->
+<div class="cart-veil" id="cartVeil"></div>
+<aside class="cart" id="cart" aria-label="Panier">
+  <div class="cart-head">
+    <h3>Votre panier</h3>
+    <button class="close" id="closeCart" aria-label="Fermer le panier">✕</button>
+  </div>
+
+  <div class="cart-lines" id="cartLines"></div>
+
+  <div class="cart-foot">
+    <div class="total">
+      <span>Total</span>
+      <strong id="total">0 FCFA</strong>
+    </div>
+
+    <!-- Ces informations servent à préparer le message WhatsApp -->
+    <label>Nom<input id="customerName" placeholder="Votre nom"></label>
+    <label>Téléphone<input id="customerPhone" placeholder="Votre numéro"></label>
+    <label>Ville<input id="customerCity" placeholder="Votre ville"></label>
+
+    <a class="btn wa disabled" id="orderWa" href="#" target="_blank" rel="noopener" aria-disabled="true">Commander sur WhatsApp</a>
+    <p class="note">Aucun paiement sur le site. Le lien de chaque article est ajouté au message, puis le panier et les informations saisies se vident.</p>
+  </div>
+</aside>
+
+<!-- Message de confirmation -->
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Données des produits puis logique du site -->
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
