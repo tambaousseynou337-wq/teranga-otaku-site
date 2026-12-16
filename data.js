@@ -64,7 +64,6 @@ const TEES = [
   { id: "p10", name: "Naruto – Itachi, Œil du corbeau", img: "pull-10.jpg", anime: "Naruto", type: "Pull-over", price: 10500 },
   { id: "p11", name: "Naruto – Itachi, Clan Uchiwa", img: "pull-11.jpg", anime: "Naruto", type: "Pull-over", price: 10500 },
   { id: "p12", name: "Attack on Titan – Ailes Émeraude (logo bataillon d'exploration)", img: "pull-12.jpg", anime: "Attack on Titan", type: "Pull-over", price: 10500 },
-  { id: "p13", name: "Attack on Titan – Ailes Noires (logo bataillon d'exploration)", img: "pull-13.jpg", anime: "Attack on Titan", type: "Pull-over", price: 10500 },
   { id: "p14", name: "One Piece – Zoro", img: "pull-14.jpg", anime: "One Piece", type: "Pull-over", price: 10500 },
   { id: "p15", name: "Pull-over – Modèle 15", img: "pull-15.jpg", anime: "Pull-over", type: "Pull-over", price: 10500 }
 ];

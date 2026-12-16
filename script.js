@@ -179,9 +179,26 @@ function buildWhatsAppUrl() {
   return "https://wa.me/221780114427?text=" + encodeURIComponent(message);
 }
 
+function isOrderReady() {
+  const hasItems = Object.keys(cart).length > 0;
+  const name = $("#customerName").value.trim();
+  const phone = $("#customerPhone").value.trim();
+  const city = $("#customerCity").value.trim();
+  const size = $("#customerSize").value.trim();
+  const color = $("#customerColor").value.trim();
+  return hasItems && Boolean(name && phone && city && size && color);
+}
+
 function updateOrderLink() {
-  if (Object.keys(cart).length) {
-    $("#orderWa").href = buildWhatsAppUrl();
+  const orderLink = $("#orderWa");
+  if (isOrderReady()) {
+    orderLink.classList.remove("disabled");
+    orderLink.removeAttribute("aria-disabled");
+    orderLink.href = buildWhatsAppUrl();
+  } else {
+    orderLink.classList.add("disabled");
+    orderLink.setAttribute("aria-disabled", "true");
+    orderLink.href = "#";
   }
 }
 
@@ -216,16 +233,7 @@ function renderCart() {
         .join("")
     : `<p class="empty">Votre panier est vide.<br>Ajoutez un article depuis la collection.</p>`;
 
-  const orderLink = $("#orderWa");
-  if (ids.length) {
-    orderLink.classList.remove("disabled");
-    orderLink.removeAttribute("aria-disabled");
-    orderLink.href = buildWhatsAppUrl();
-  } else {
-    orderLink.classList.add("disabled");
-    orderLink.setAttribute("aria-disabled", "true");
-    orderLink.href = "#";
-  }
+  updateOrderLink();
 }
 
 function openCart() {
@@ -300,13 +308,17 @@ document.addEventListener("keydown", (event) => {
 });
 
 ["#customerName", "#customerPhone", "#customerCity", "#customerSize", "#customerColor"].forEach((selector) => {
-  const eventName = selector === "#customerSize" || selector === "#customerColor" ? "change" : "input";
-  $(selector).addEventListener(eventName, updateOrderLink);
+  $(selector).addEventListener("input", updateOrderLink);
+  $(selector).addEventListener("change", updateOrderLink);
 });
 
 // Une fois la commande lancée sur WhatsApp, le panier se vide
-$("#orderWa").addEventListener("click", () => {
-  if (!Object.keys(cart).length) return;
+$("#orderWa").addEventListener("click", (event) => {
+  if (!isOrderReady()) {
+    event.preventDefault();
+    showToast("Veuillez remplir tous les champs avant de commander.");
+    return;
+  }
   setTimeout(clearCart, 0);
 });
 
