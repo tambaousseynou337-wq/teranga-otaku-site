@@ -134,7 +134,10 @@ function addToCart(id) {
 
 function changeQuantity(id, change) {
   cart[id] = (cart[id] || 0) + change;
-  if (cart[id] <= 0) delete cart[id];
+  if (cart[id] <= 0) {
+    delete cart[id];
+    showToast("Article annulé");
+  }
   saveCart();
   renderCart();
 }
@@ -143,6 +146,7 @@ function removeFromCart(id) {
   delete cart[id];
   saveCart();
   renderCart();
+  showToast("Article annulé");
 }
 
 // Le message contient un lien vers chaque article pour éviter les erreurs de livraison
@@ -221,12 +225,13 @@ function renderCart() {
                 <strong>${tee.name}</strong>
                 <small>${money(tee.price)}</small>
                 <div class="qty">
-                  <button data-minus="${id}" aria-label="Retirer un">−</button>
+                  <button type="button" data-minus="${id}" aria-label="Diminuer la quantité" title="Diminuer">−</button>
                   <span>${cart[id]}</span>
-                  <button data-plus="${id}" aria-label="Ajouter un">+</button>
+                  <button type="button" data-plus="${id}" aria-label="Augmenter la quantité" title="Ajouter">+</button>
+                  <button type="button" class="cancel" data-remove="${id}" title="Annuler cet article">Annuler</button>
                 </div>
               </div>
-              <button class="remove" data-remove="${id}" aria-label="Supprimer">✕</button>
+              <button type="button" class="remove" data-remove="${id}" aria-label="Supprimer l'article">✕</button>
             </div>
           `;
         })

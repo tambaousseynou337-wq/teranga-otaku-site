@@ -606,6 +606,17 @@ footer a {
   color: var(--fg);
 }
 
+.qty .cancel {
+  width: auto;
+  height: 26px;
+  padding: 0 8px;
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 .remove {
   width: 30px;
   height: 30px;
