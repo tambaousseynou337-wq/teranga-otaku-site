@@ -202,6 +202,11 @@ nav a {
   color: #fff;
 }
 
+.cart-head .cancel-order {
+  padding: 9px 12px;
+  font-size: 0.85rem;
+}
+
 .btn.ghost {
   background: transparent;
   color: var(--fg);
@@ -560,7 +565,7 @@ footer a {
 
 .cart-line {
   display: grid;
-  grid-template-columns: 60px 1fr auto;
+  grid-template-columns: 96px 1fr auto;
   gap: 12px;
   align-items: center;
   padding: 12px 0;
@@ -568,11 +573,12 @@ footer a {
 }
 
 .cart-line img {
-  width: 60px;
-  height: 70px;
-  border-radius: 8px;
+  width: 96px;
+  height: 112px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   background: var(--stage);
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .cart-line-info {
@@ -635,9 +641,11 @@ footer a {
 
 .cart-foot {
   display: grid;
-  gap: 10px;
-  padding: 16px 18px;
+  gap: 8px;
+  padding: 14px 18px;
   border-top: 1px solid var(--line);
+  max-height: 52vh;
+  overflow-y: auto;
 }
 
 .total {
@@ -649,7 +657,9 @@ footer a {
 
 .cart-foot label {
   display: grid;
-  gap: 4px;
+  grid-template-columns: 82px 1fr;
+  align-items: center;
+  gap: 8px;
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 600;
@@ -661,7 +671,8 @@ footer a {
   border-radius: 9px;
   background: var(--card);
   color: var(--fg);
-  padding: 9px 10px;
+  padding: 8px 10px;
+  min-width: 0;
 }
 
 .cart-foot .note {

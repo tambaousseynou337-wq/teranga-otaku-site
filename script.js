@@ -195,6 +195,7 @@ function isOrderReady() {
 
 function updateOrderLink() {
   const orderLink = $("#orderWa");
+  $("#cancelOrder").classList.toggle("disabled", Object.keys(cart).length === 0);
   if (isOrderReady()) {
     orderLink.classList.remove("disabled");
     orderLink.removeAttribute("aria-disabled");
@@ -253,8 +254,8 @@ function closeCart() {
   document.body.classList.remove("no-scroll");
 }
 
-// Vide le panier et les informations client après l'envoi de la commande
-function clearCart() {
+// Vide le panier et les informations client après envoi ou annulation
+function clearCart(message = "Commande passée, panier et coordonnées vidés") {
   cart = {};
   saveCart();
   ["#customerName", "#customerPhone", "#customerCity", "#customerSize", "#customerColor"].forEach((selector) => {
@@ -262,7 +263,7 @@ function clearCart() {
   });
   renderCart();
   closeCart();
-  showToast("Commande passée, panier et coordonnées vidés");
+  showToast(message);
 }
 
 // --- Clics sur les boutons générés ---
@@ -315,6 +316,12 @@ document.addEventListener("keydown", (event) => {
 ["#customerName", "#customerPhone", "#customerCity", "#customerSize", "#customerColor"].forEach((selector) => {
   $(selector).addEventListener("input", updateOrderLink);
   $(selector).addEventListener("change", updateOrderLink);
+});
+
+// Annule la commande en cours sans ouvrir WhatsApp
+$("#cancelOrder").addEventListener("click", () => {
+  if (!Object.keys(cart).length) return;
+  clearCart("Commande annulée, panier vidé");
 });
 
 // Une fois la commande lancée sur WhatsApp, le panier se vide

@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
 <!-- Feuille de style du site -->
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <!-- ===== En-tête : logo, navigation et panier ===== -->
@@ -119,6 +119,7 @@
 <aside class="cart" id="cart" aria-label="Panier">
   <div class="cart-head">
     <h3>Votre panier</h3>
+    <button type="button" class="btn red cancel-order disabled" id="cancelOrder">Annuler la commande</button>
     <button class="close" id="closeCart" aria-label="Fermer le panier">✕</button>
   </div>
 
@@ -157,7 +158,6 @@
     </label>
 
     <a class="btn wa disabled" id="orderWa" href="#" target="_blank" rel="noopener" aria-disabled="true">Commander sur WhatsApp</a>
-    <p class="note">Aucun paiement sur le site. Le lien de chaque article est ajouté au message, puis le panier et les informations saisies se vident.</p>
   </div>
 </aside>
 
@@ -165,7 +165,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <!-- Données des produits puis logique du site -->
-<script src="data.js"></script>
-<script src="script.js"></script>
+<script src="data.js?v=1"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
