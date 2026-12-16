@@ -644,7 +644,8 @@ footer a {
   font-weight: 600;
 }
 
-.cart-foot input {
+.cart-foot input,
+.cart-foot select {
   border: 1px solid var(--line);
   border-radius: 9px;
   background: var(--card);

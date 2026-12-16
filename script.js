@@ -155,6 +155,8 @@ function buildWhatsAppUrl() {
   const name = $("#customerName").value.trim();
   const phone = $("#customerPhone").value.trim();
   const city = $("#customerCity").value.trim();
+  const size = $("#customerSize").value;
+  const color = $("#customerColor").value;
 
   const message = [
     "Bonjour TERANGA OTAKU,",
@@ -165,6 +167,8 @@ function buildWhatsAppUrl() {
     "",
     `Total : ${money(totalPrice())}`,
     "",
+    `Taille : ${size || "à préciser"}`,
+    `Couleur : ${color || "à préciser"}`,
     `Nom : ${name || "à préciser"}`,
     `Téléphone : ${phone || "à préciser"}`,
     `Ville : ${city || "à préciser"}`,
@@ -240,7 +244,7 @@ function closeCart() {
 function clearCart() {
   cart = {};
   saveCart();
-  ["#customerName", "#customerPhone", "#customerCity"].forEach((selector) => {
+  ["#customerName", "#customerPhone", "#customerCity", "#customerSize", "#customerColor"].forEach((selector) => {
     $(selector).value = "";
   });
   renderCart();
@@ -295,8 +299,9 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-["#customerName", "#customerPhone", "#customerCity"].forEach((selector) => {
-  $(selector).addEventListener("input", updateOrderLink);
+["#customerName", "#customerPhone", "#customerCity", "#customerSize", "#customerColor"].forEach((selector) => {
+  const eventName = selector === "#customerSize" || selector === "#customerColor" ? "change" : "input";
+  $(selector).addEventListener(eventName, updateOrderLink);
 });
 
 // Une fois la commande lancée sur WhatsApp, le panier se vide
