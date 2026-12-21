@@ -2,7 +2,7 @@
 // Pour ajouter un modèle, copie une ligne et change l'id, le nom, l'image et l'anime.
 // Les images sont dans le dossier images/.
 
-const TEES = [
+const SEED_TEES = [
   // --- One Piece ---
   { id: "t01", name: "One Piece – Zoro", img: "tshirt-01.jpg", anime: "One Piece", price: 7000 },
   { id: "t02", name: "One Piece – Luffy Gear 5, regard", img: "tshirt-02.jpg", anime: "One Piece", price: 7000 },
@@ -63,3 +63,6 @@ const TEES = [
   { id: "p14", name: "One Piece – Zoro", img: "pull-14.jpg", anime: "One Piece", type: "Pull-over", price: 13000 },
   { id: "p15", name: "Pull-over – Modèle 15", img: "pull-15.jpg", anime: "Pull-over", type: "Pull-over", price: 10500 }
 ];
+
+// Expose aussi en TEES pour compatibilité (utilisé comme secours si Supabase n'est pas configuré)
+if (typeof TEES === 'undefined') { var TEES = SEED_TEES; }

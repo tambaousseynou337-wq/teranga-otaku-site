@@ -1,0 +1,5 @@
+node_modules/
+.env
+.env.*
+js/supabase-config.js
+.DS_Store

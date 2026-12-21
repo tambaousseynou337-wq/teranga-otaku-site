@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>Articles – Espace vendeur TERANGA OTAKU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/vendeur/vendeur.css?v=1">
+</head>
+<body class="vendor-page">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">TERANGA <b>OTAKU</b></a>
+    <nav class="vendor-nav">
+      <a class="nav-link-show" href="/">Voir la boutique</a>
+      <button type="button" class="btn ghost small" id="logoutBtn">Se déconnecter</button>
+    </nav>
+  </div>
+  <div class="flag"></div>
+</header>
+
+<main class="vendor-main">
+  <div class="wrap">
+    <div class="vendor-topbar">
+      <div>
+        <p class="vendor-eyebrow">Espace vendeur</p>
+        <h1 class="vendor-title">Mes articles</h1>
+      </div>
+      <button type="button" class="btn red" id="addProductBtn">+ Ajouter un article</button>
+    </div>
+
+    <p id="vendorStatus" class="vendor-status" aria-live="polite"></p>
+
+    <div class="vendor-table-wrap">
+      <table class="vendor-table">
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Titre</th>
+            <th>Marque</th>
+            <th>Prix (FCFA)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productsBody">
+          <tr><td colspan="5" class="vendor-empty">Chargement...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- Modale ajout / modification -->
+<div class="modal-veil" id="productModalVeil">
+  <div class="modal vendor-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <button class="close" id="closeProductModal" aria-label="Fermer">✕</button>
+    <div class="vendor-modal-inner">
+      <p class="vendor-eyebrow">Article</p>
+      <h2 id="productModalTitle" class="vendor-modal-title">Nouvel article</h2>
+
+      <form id="productForm" class="vendor-form" novalidate>
+        <input type="hidden" id="productId">
+
+        <label class="vendor-field">
+          <span>Photos (1 à 3, PNG/JPG) — la première est la photo principale</span>
+          <input id="productImages" type="file" accept="image/png,image/jpeg" multiple>
+        </label>
+        <div id="imagePreview" class="vendor-previews"></div>
+
+        <label class="vendor-field">
+          <span>Titre</span>
+          <input id="productTitle" type="text" required placeholder="Ex : Pull, T-shirt">
+        </label>
+
+        <label class="vendor-field">
+          <span>Marque</span>
+          <input id="productBrand" type="text" required placeholder="Ex : Naruto Itachi, One Piece">
+        </label>
+
+        <label class="vendor-field">
+          <span>Prix (FCFA)</span>
+          <input id="productPrice" type="number" min="0" step="1" required placeholder="Ex : 7000">
+        </label>
+
+        <p id="productError" class="vendor-error" role="alert" aria-live="polite"></p>
+
+        <div class="vendor-form-actions">
+          <button type="button" class="btn ghost" id="cancelProductBtn">Annuler</button>
+          <button type="submit" class="btn red" id="saveProductBtn">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase-config.js"></script>
+<script src="/js/supabase-client.js"></script>
+<script src="/vendeur/admin.js?v=1"></script>
+</body>
+</html>

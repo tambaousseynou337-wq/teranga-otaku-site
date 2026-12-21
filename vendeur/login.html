@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>Connexion vendeur – TERANGA OTAKU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/vendeur/vendeur.css?v=1">
+</head>
+<body class="vendor-page">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">TERANGA <b>OTAKU</b></a>
+    <nav>
+      <a class="nav-link-show" href="/">Voir la boutique</a>
+    </nav>
+  </div>
+  <div class="flag"></div>
+</header>
+
+<main class="vendor-main">
+  <div class="wrap vendor-narrow">
+    <div class="vendor-card">
+      <p class="vendor-eyebrow">Espace vendeur</p>
+      <h1 class="vendor-title">Connexion</h1>
+      <p class="vendor-lead">Connectez-vous pour gérer les articles de la boutique.</p>
+
+      <form id="loginForm" class="vendor-form" novalidate>
+        <label class="vendor-field">
+          <span>E-mail</span>
+          <input id="email" type="email" autocomplete="email" required placeholder="vous@exemple.com">
+        </label>
+        <label class="vendor-field">
+          <span>Mot de passe</span>
+          <input id="password" type="password" autocomplete="current-password" required placeholder="Votre mot de passe">
+        </label>
+        <p id="loginError" class="vendor-error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn red vendor-submit" id="loginBtn">Se connecter</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase-config.js"></script>
+<script src="/js/supabase-client.js"></script>
+<script src="/vendeur/login.js?v=1"></script>
+</body>
+</html>

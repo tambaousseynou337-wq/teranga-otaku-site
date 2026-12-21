@@ -4,6 +4,22 @@ const CART_KEY = "teranga_cart_v1";
 const $ = (selector) => document.querySelector(selector);
 const money = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0FCFA";
 
+// Produits : chargés depuis Supabase, secours sur data.js (SEED_TEES)
+var TEES = (typeof SEED_TEES !== "undefined" ? SEED_TEES : []).map(normalizeProduct);
+
+function normalizeProduct(row) {
+  const images = Array.isArray(row.images) ? row.images : (row.img ? [row.img] : []);
+  return {
+    id: row.id,
+    name: row.title || row.name || "",
+    anime: row.brand || row.anime || "",
+    price: Number(row.price_fcfa ?? row.price ?? 0),
+    img: images[0] || row.img || "",
+    images: images.length ? images : (row.img ? [row.img] : []),
+    type: row.product_type || row.type || "T-shirt"
+  };
+}
+
 // Lien direct vers un article : ouvre sa fiche produit sur le site
 function articleUrl(id) {
   const url = new URL(location.href);
@@ -31,17 +47,24 @@ const productLabel = (item) => {
   return type === "Pull-over" && item.anime !== "Pull-over" ? `${item.anime} · Pull-over` : item.anime;
 };
 const totalItems = () => Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
-const totalPrice = () => Object.keys(cart).reduce((sum, id) => sum + findTee(id).price * cart[id], 0);
+const totalPrice = () => Object.keys(cart).reduce((sum, id) => {
+  const tee = findTee(id);
+  return tee ? sum + tee.price * cart[id] : sum;
+}, 0);
+
+function cleanCart() {
+  Object.keys(cart).forEach((id) => {
+    const quantity = Number(cart[id]);
+    if (!findTee(id) || !Number.isFinite(quantity) || quantity <= 0) {
+      delete cart[id];
+    } else {
+      cart[id] = Math.floor(quantity);
+    }
+  });
+}
 
 // Nettoie le panier : produits supprimés et quantités invalides
-Object.keys(cart).forEach((id) => {
-  const quantity = Number(cart[id]);
-  if (!findTee(id) || !Number.isFinite(quantity) || quantity <= 0) {
-    delete cart[id];
-  } else {
-    cart[id] = Math.floor(quantity);
-  }
-});
+cleanCart();
 
 function saveCart() {
   try {
@@ -208,7 +231,7 @@ function updateOrderLink() {
 }
 
 function renderCart() {
-  const ids = Object.keys(cart);
+  const ids = Object.keys(cart).filter((id) => findTee(id));
   const count = totalItems();
   const total = totalPrice();
 
@@ -334,13 +357,36 @@ $("#orderWa").addEventListener("click", (event) => {
   setTimeout(clearCart, 0);
 });
 
-// --- Premier affichage ---
-renderFilters();
-renderTees();
-renderCart();
-
-// Ouvre directement l'article partagé via ?article=...
-const sharedArticle = new URLSearchParams(location.search).get("article");
-if (sharedArticle && findTee(sharedArticle)) {
-  openModal(sharedArticle);
+async function loadProducts() {
+  const fallback = (typeof SEED_TEES !== "undefined" ? SEED_TEES : TEES).map(normalizeProduct);
+  if (!window.sb) {
+    TEES = fallback;
+    return;
+  }
+  const { data, error } = await window.sb
+    .from("products")
+    .select("id,title,brand,price_fcfa,images,product_type,created_at")
+    .order("created_at", { ascending: true });
+  if (error || !data) {
+    console.error("Chargement produits:", error);
+    TEES = fallback;
+    return;
+  }
+  TEES = data.map(normalizeProduct);
 }
+
+// --- Premier affichage ---
+(async function init() {
+  await loadProducts();
+  cleanCart();
+  saveCart();
+  renderFilters();
+  renderTees();
+  renderCart();
+
+  // Ouvre directement l'article partagé via ?article=...
+  const sharedArticle = new URLSearchParams(location.search).get("article");
+  if (sharedArticle && findTee(sharedArticle)) {
+    openModal(sharedArticle);
+  }
+})();
