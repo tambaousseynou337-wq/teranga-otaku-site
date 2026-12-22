@@ -35,7 +35,8 @@
 .vendor-field input[type="text"],
 .vendor-field input[type="email"],
 .vendor-field input[type="password"],
-.vendor-field input[type="number"] {
+.vendor-field input[type="number"],
+.vendor-field select {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -44,7 +45,8 @@
   padding: 12px 12px;
   font: inherit;
 }
-.vendor-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.vendor-field input:focus,
+.vendor-field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .vendor-field input[type="file"] { color: var(--muted); font-size: 0.9rem; }
 
 .vendor-error {
@@ -53,7 +55,7 @@
   padding: 10px 12px;
   border-radius: 10px;
   background: rgba(214, 40, 57, 0.12);
-  color: #ff8a95;
+  color: #b03a47;
   font-size: 0.88rem;
 }
 .vendor-submit { width: 100%; margin-top: 4px; }
@@ -67,7 +69,7 @@
   margin-bottom: 18px;
 }
 .vendor-status { min-height: 1.2em; margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
-.vendor-status.is-error { color: #ff8a95; }
+.vendor-status.is-error { color: #b03a47; }
 
 .vendor-table-wrap {
   overflow-x: auto;
@@ -89,9 +91,9 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: #101013;
+  background: var(--stage);
 }
-.vendor-table tbody tr:hover { background: #18181c; }
+.vendor-table tbody tr:hover { background: var(--stage); }
 .vendor-table tbody tr:last-child td { border-bottom: 0; }
 .vendor-empty { text-align: center; color: var(--muted); padding: 28px 14px; }
 
@@ -107,9 +109,9 @@
 .vendor-thumb-empty { display: grid; place-items: center; color: var(--muted); font-size: 0.8rem; }
 .vendor-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn.danger {
-  border-color: #7a2a32;
+  border-color: var(--accent);
   background: transparent;
-  color: #ff7b88;
+  color: var(--accent);
 }
 .btn.danger:hover { background: rgba(214,40,57,0.12); }
 
@@ -138,7 +140,7 @@
 .vendor-preview-badge {
   position: absolute;
   left: 6px; bottom: 6px;
-  background: rgba(0,0,0,0.72);
+  background: var(--accent);
   color: #fff;
   font-size: 0.62rem;
   font-weight: 700;
