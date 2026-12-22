@@ -102,14 +102,13 @@ function renderFilters() {
     const key = normalizeAnime(label);
     if (label && label !== "Pull-over" && key && !animeMap[key]) animeMap[key] = label;
   });
-  const animes = ["Tous", ...Object.keys(animeMap).sort((a, b) => animeMap[a].localeCompare(animeMap[b], "fr")).map((k) => animeMap[k])];
-  const filters = TEES.some((tee) => productType(tee) === "Pull-over") ? [...animes, "Pulls"] : animes;
-  if (activeFilter !== "Tous" && activeFilter !== "Pulls" && !filters.some((f) => normalizeAnime(f) === normalizeAnime(activeFilter))) {
+  const filters = ["Tous", ...Object.keys(animeMap).sort((a, b) => animeMap[a].localeCompare(animeMap[b], "fr")).map((k) => animeMap[k])];
+  if (activeFilter !== "Tous" && !filters.some((f) => normalizeAnime(f) === normalizeAnime(activeFilter))) {
     activeFilter = "Tous";
   }
   $("#filters").innerHTML = filters
     .map((filter) => {
-      const isOn = filter === "Tous" || filter === "Pulls"
+      const isOn = filter === "Tous"
         ? filter === activeFilter
         : normalizeAnime(filter) === normalizeAnime(activeFilter);
       return `<button class="filter${isOn ? " on" : ""}" data-filter="${filter}" aria-pressed="${isOn}">${filter}</button>`;
@@ -119,9 +118,7 @@ function renderFilters() {
 
 function renderTees() {
   let list = TEES;
-  if (activeFilter === "Pulls") {
-    list = TEES.filter((tee) => productType(tee) === "Pull-over");
-  } else if (activeFilter !== "Tous") {
+  if (activeFilter !== "Tous") {
     list = TEES.filter((tee) => normalizeAnime(tee.anime) === normalizeAnime(activeFilter));
   }
 
