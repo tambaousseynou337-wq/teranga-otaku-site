@@ -4,6 +4,16 @@ const CART_KEY = "teranga_cart_v1";
 const $ = (selector) => document.querySelector(selector);
 const money = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0FCFA";
 
+function normalizeAnime(name) {
+  return String(name || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function displayAnime(name) {
+  return String(name || "").replace(/\s+/g, " ").trim();
+}
+
 // Produits : chargés depuis Supabase, secours sur data.js (SEED_TEES)
 var TEES = (typeof SEED_TEES !== "undefined" ? SEED_TEES : []).map(normalizeProduct);
 
@@ -86,10 +96,24 @@ function showToast(message) {
 let activeFilter = "Tous";
 
 function renderFilters() {
-  const animes = ["Tous", ...new Set(TEES.map((tee) => tee.anime).filter((anime) => anime !== "Pull-over"))];
+  const animeMap = {};
+  TEES.forEach((tee) => {
+    const label = displayAnime(tee.anime);
+    const key = normalizeAnime(label);
+    if (label && label !== "Pull-over" && key && !animeMap[key]) animeMap[key] = label;
+  });
+  const animes = ["Tous", ...Object.keys(animeMap).sort((a, b) => animeMap[a].localeCompare(animeMap[b], "fr")).map((k) => animeMap[k])];
   const filters = TEES.some((tee) => productType(tee) === "Pull-over") ? [...animes, "Pulls"] : animes;
+  if (activeFilter !== "Tous" && activeFilter !== "Pulls" && !filters.some((f) => normalizeAnime(f) === normalizeAnime(activeFilter))) {
+    activeFilter = "Tous";
+  }
   $("#filters").innerHTML = filters
-    .map((anime) => `<button class="filter${anime === activeFilter ? " on" : ""}" data-filter="${anime}" aria-pressed="${anime === activeFilter}">${anime}</button>`)
+    .map((filter) => {
+      const isOn = filter === "Tous" || filter === "Pulls"
+        ? filter === activeFilter
+        : normalizeAnime(filter) === normalizeAnime(activeFilter);
+      return `<button class="filter${isOn ? " on" : ""}" data-filter="${filter}" aria-pressed="${isOn}">${filter}</button>`;
+    })
     .join("");
 }
 
@@ -98,7 +122,7 @@ function renderTees() {
   if (activeFilter === "Pulls") {
     list = TEES.filter((tee) => productType(tee) === "Pull-over");
   } else if (activeFilter !== "Tous") {
-    list = TEES.filter((tee) => tee.anime === activeFilter);
+    list = TEES.filter((tee) => normalizeAnime(tee.anime) === normalizeAnime(activeFilter));
   }
 
   $("#grid").innerHTML = list

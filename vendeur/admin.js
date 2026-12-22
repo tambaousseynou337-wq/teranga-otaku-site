@@ -7,9 +7,76 @@
   var errorEl = document.getElementById("productError");
   var imagePreview = document.getElementById("imagePreview");
   var imageInput = document.getElementById("productImages");
+  var brandSelect = document.getElementById("productBrandSelect");
+  var newBrandField = document.getElementById("newBrandField");
+  var newBrandInput = document.getElementById("productBrandNew");
 
   var products = [];
   var currentImages = [];
+  var DEFAULT_BRANDS = ["One Piece", "Naruto", "Attack on Titan", "Black Clover", "Jujutsu Kaisen", "Dragon Ball", "Solo Leveling", "Demon Slayer"];
+
+  function normalizeBrand(name) {
+    return String(name || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  function canonicalBrand(name) {
+    var clean = String(name || "").replace(/\s+/g, " ").trim();
+    if (!clean) return "";
+    var key = normalizeBrand(clean);
+    var pool = DEFAULT_BRANDS.concat(products.map(function (p) { return p.brand; }));
+    for (var i = 0; i < pool.length; i++) {
+      if (normalizeBrand(pool[i]) === key) return String(pool[i]).replace(/\s+/g, " ").trim();
+    }
+    return clean;
+  }
+
+  function brandList() {
+    var map = {};
+    DEFAULT_BRANDS.concat(products.map(function (p) { return p.brand; })).forEach(function (name) {
+      var clean = String(name || "").replace(/\s+/g, " ").trim();
+      var key = normalizeBrand(clean);
+      if (key && key !== "pull-over" && !map[key]) map[key] = clean;
+    });
+    return Object.keys(map).sort(function (a, b) { return map[a].localeCompare(map[b], "fr"); }).map(function (k) { return map[k]; });
+  }
+
+  function refreshBrandSelect(selected) {
+    var brands = brandList();
+    var selKey = normalizeBrand(selected);
+    var selectedValue = "";
+    for (var i = 0; i < brands.length; i++) {
+      if (normalizeBrand(brands[i]) === selKey) { selectedValue = brands[i]; break; }
+    }
+    var html = '<option value="">Choisir un anime</option>';
+    html += brands.map(function (b) {
+      return '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>';
+    }).join("");
+    var needsNew = selected && !selectedValue;
+    html += '<option value="__new__"' + (needsNew ? ' selected' : '') + '>Nouvel anime...</option>';
+    brandSelect.innerHTML = html;
+    if (selectedValue) brandSelect.value = selectedValue;
+    if (needsNew) {
+      newBrandField.style.display = "grid";
+      newBrandInput.value = String(selected).trim();
+    } else {
+      newBrandField.style.display = brandSelect.value === "__new__" ? "grid" : "none";
+      if (brandSelect.value !== "__new__") newBrandInput.value = "";
+    }
+  }
+
+  function selectedBrand() {
+    if (brandSelect.value === "__new__") return canonicalBrand(newBrandInput.value);
+    return canonicalBrand(brandSelect.value);
+  }
+
+  brandSelect.addEventListener("change", function () {
+    var isNew = brandSelect.value === "__new__";
+    newBrandField.style.display = isNew ? "grid" : "none";
+    if (isNew) newBrandInput.focus();
+    else newBrandInput.value = "";
+  });
 
   function setStatus(msg, isError) {
     statusEl.textContent = msg || "";
@@ -55,7 +122,7 @@
     document.getElementById("productId").value = product ? product.id : "";
     modalTitle.textContent = product ? "Modifier l'article" : "Nouvel article";
     document.getElementById("productTitle").value = product ? product.title : "";
-    document.getElementById("productBrand").value = product ? product.brand : "";
+    refreshBrandSelect(product ? product.brand : "");
     document.getElementById("productPrice").value = product ? product.price_fcfa : "";
     if (product && Array.isArray(product.images)) {
       currentImages = product.images.slice();
@@ -174,13 +241,13 @@
     showError("");
     var id = document.getElementById("productId").value.trim();
     var title = document.getElementById("productTitle").value.trim();
-    var brand = document.getElementById("productBrand").value.trim();
+    var brand = selectedBrand();
     var priceRaw = document.getElementById("productPrice").value;
     var price = Number(priceRaw);
     var files = Array.from(imageInput.files || []);
 
     if (!title || !brand || priceRaw === "" || !Number.isFinite(price) || price < 0) {
-      showError("Veuillez remplir le titre, la marque et un prix valide.");
+      showError("Veuillez remplir le titre, la marque (anime) et un prix valide.");
       return;
     }
     if (files.length > 3) {

@@ -76,8 +76,12 @@
         </label>
 
         <label class="vendor-field">
-          <span>Marque</span>
-          <input id="productBrand" type="text" required placeholder="Ex : Naruto Itachi, One Piece">
+          <span>Marque (anime)</span>
+          <select id="productBrandSelect"></select>
+        </label>
+        <label class="vendor-field" id="newBrandField" style="display:none;">
+          <span>Nouvel anime</span>
+          <input id="productBrandNew" type="text" placeholder="Ex : Demon Slayer">
         </label>
 
         <label class="vendor-field">
@@ -99,6 +103,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/supabase-config.js"></script>
 <script src="/js/supabase-client.js"></script>
-<script src="/vendeur/admin.js?v=1"></script>
+<script src="/vendeur/admin.js?v=2"></script>
 </body>
 </html>
