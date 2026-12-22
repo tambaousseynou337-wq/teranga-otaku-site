@@ -29,13 +29,7 @@ html {
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background-color: var(--bg);
-  background-image: linear-gradient(180deg, rgba(10, 10, 12, 0.62), rgba(10, 10, 12, 0.9)), url("/image%20de%20fond.jpg");
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: cover;
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--fg);
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.55;
@@ -155,6 +149,13 @@ nav a {
 /* --- Accueil --- */
 .hero {
   padding: 72px 0 48px;
+  min-height: 52vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(10, 10, 12, 0.62) 0%, rgba(10, 10, 12, 0.88) 100%),
+    url("image de fond.jpg") center / cover no-repeat;
+  background-color: #0a0a0c;
 }
 
 .hero small {
@@ -740,7 +741,9 @@ footer a {
   }
 
   .hero {
-    padding-top: 48px;
+    padding: 56px 0 40px;
+    min-height: 42vh;
+    background-position: center top;
   }
 
   .modal-img img {
