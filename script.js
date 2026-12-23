@@ -224,7 +224,7 @@ function buildWhatsAppUrl() {
     "Merci de me contacter pour convenir de la livraison ou du retrait."
   ].join("\n");
 
-  return "https://wa.me/221780114427?text=" + encodeURIComponent(message);
+  return "https://wa.me/221754450535?text=" + encodeURIComponent(message);
 }
 
 function isOrderReady() {
