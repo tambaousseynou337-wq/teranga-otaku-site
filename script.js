@@ -357,6 +357,24 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// Accès discret espace vendeur : taper "vendeur" sur la page ou ouvrir #vendeur
+function goVendor() {
+  window.location.href = "vendeur/login.html";
+}
+if (location.hash === "#vendeur") goVendor();
+let secret = "";
+window.addEventListener("keydown", (event) => {
+  const el = event.target || document.body;
+  const tag = (el.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
+  secret = (secret + event.key.toLowerCase()).slice(-7);
+  if (secret === "vendeur") {
+    secret = "";
+    goVendor();
+  }
+});
+
 ["#customerName", "#customerPhone", "#customerCity", "#customerSize", "#customerColor"].forEach((selector) => {
   $(selector).addEventListener("input", updateOrderLink);
   $(selector).addEventListener("change", updateOrderLink);
